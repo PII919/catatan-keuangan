@@ -1,6 +1,7 @@
 // src/App.jsx (Fondasi Awal - Sebelum 3 Feature Branch)
 import { useState, useEffect } from 'react';
 import './App.css';
+import SummaryCards from './components/SummaryCards';
 import TransactionForm from './components/TransactionForm';
 
 function App() {
@@ -34,6 +35,8 @@ function App() {
         <h1>Catatan Keuangan Pribadi</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow &amp; Vercel</p>
       </header>
+
+      <SummaryCards transactions={transactions} />
 
       <TransactionForm onAddTransaction={handleAddTransaction} />
 
