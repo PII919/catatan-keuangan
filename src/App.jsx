@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import SummaryCards from './components/SummaryCards';
 import TransactionForm from './components/TransactionForm';
+import TransactionList from './components/TransactionList';
 
 function App() {
   const [transactions, setTransactions] = useState(() => {
@@ -29,6 +30,12 @@ function App() {
     setTransactions((prevTransactions) => [...prevTransactions, newTx]);
   };
 
+  const handleDeleteTransaction = (id) => {
+    setTransactions((prevTransactions) =>
+      prevTransactions.filter((tx) => tx.id !== id)
+    );
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -41,10 +48,11 @@ function App() {
       <TransactionForm onAddTransaction={handleAddTransaction} />
 
       <section className="kartu">
-        <h2>Fondasi Proyek Siap</h2>
-        <p className="info-awal">
-          Total transaksi tersimpan di localStorage: <strong>{transactions.length}</strong>
-        </p>
+        <h2>Daftar Transaksi</h2>
+        <TransactionList
+          transactions={transactions}
+          onDeleteTransaction={handleDeleteTransaction}
+        />
       </section>
     </div>
   );
