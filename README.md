@@ -1,16 +1,46 @@
-# React + Vite
+# Catatan Keuangan Pribadi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi pencatatan pemasukan dan pengeluaran pribadi berbasis React + Vite yang dibangun menggunakan alur *Spec-Driven Vibe Coding*, GitHub Workflow (Pull Request & Feature Branch), serta Vercel.
 
-Currently, two official plugins are available:
+## Live Demo
+[Buka Aplikasi di Vercel](https://catatan-keuangan-five-ruby.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fitur Utama
+- **Form Tambah Transaksi (`TransactionForm`)**: Input keterangan (maks. 60 karakter), nominal (`> 0`), tanggal, tipe (`Pemasukan`/`Pengeluaran`), dan kategori (`Gaji`, `Makan`, `Transportasi`, `Tagihan`, `Lainnya`) dengan validasi real-time.
+- **Ringkasan Saldo (`SummaryCards`)**: Perhitungan otomatis Total Saldo, Total Pemasukan, dan Total Pengeluaran dalam format Rupiah.
+- **Daftar, Filter & Hapus (`TransactionList`)**: Menampilkan riwayat transaksi lengkap dengan badge tipe & kategori, filter tipe transaksi (`Semua`, `Pemasukan`, `Pengeluaran`), kondisi kosong, dan tombol hapus.
+- **Penyimpanan Lokal**: Data tersimpan otomatis di `localStorage` browser dengan kunci `catatan-keuangan-data`.
 
-## React Compiler
+## Teknologi yang Digunakan
+- React & Vite
+- JavaScript (ES6+) & CSS murni
+- LocalStorage API
+- Git, GitHub & Vercel
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Struktur Proyek
+```text
+catatan-keuangan/
+├── PRD.md
+├── RULES.md
+├── index.html
+└── src/
+    ├── App.css
+    ├── App.jsx
+    └── components/
+        ├── TransactionForm.jsx
+        ├── SummaryCards.jsx
+        └── TransactionList.jsx
+```
 
-## Expanding the ESLint configuration
+## Cara Menjalankan di Lokal
+```bash
+git clone [https://github.com/PII919/catatan-keuangan.git](https://github.com/PII919/catatan-keuangan.git)
+cd catatan-keuangan
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Untuk membuat hasil *build* produksi:
+```bash
+npm run build
+```
