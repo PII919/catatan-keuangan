@@ -1,9 +1,10 @@
 // src/App.jsx (Fondasi Awal - Sebelum 3 Feature Branch)
 import { useState, useEffect } from 'react';
 import './App.css';
+import TransactionForm from './components/TransactionForm';
 
 function App() {
-  const [transactions] = useState(() => {
+  const [transactions, setTransactions] = useState(() => {
     const saved = localStorage.getItem('catatan-keuangan-data');
     return saved
       ? JSON.parse(saved)
@@ -23,12 +24,18 @@ function App() {
     localStorage.setItem('catatan-keuangan-data', JSON.stringify(transactions));
   }, [transactions]);
 
+  const handleAddTransaction = (newTx) => {
+    setTransactions((prevTransactions) => [...prevTransactions, newTx]);
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
         <h1>Catatan Keuangan Pribadi</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow &amp; Vercel</p>
       </header>
+
+      <TransactionForm onAddTransaction={handleAddTransaction} />
 
       <section className="kartu">
         <h2>Fondasi Proyek Siap</h2>
